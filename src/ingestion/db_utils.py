@@ -6,7 +6,7 @@ import os
 from pathlib import Path
 from dotenv import load_dotenv
 import psycopg
-from sqlalchemy import create_engine, Engine
+from sqlalchemy import URL, create_engine, Engine
 
 
 def get_db_params() -> dict[str, str]:
@@ -33,11 +33,15 @@ def get_psycopg_connection() -> psycopg.Connection:
 
 
 def get_sqlalchemy_engine() -> Engine:
-    """Create a SQLAlchemy engine for PostgreSQL using psycopg3."""
+    """Create a SQLAlchemy engine for PostgreSQL using psycopg3 (safe for special chars in passwords)."""
     p = get_db_params()
-    url = (
-        f"postgresql+psycopg://{p['DB_USER']}:{p['DB_PASSWORD']}"
-        f"@{p['DB_HOST']}:{p['DB_PORT']}/{p['DB_NAME']}"
+    url = URL.create(
+        drivername="postgresql+psycopg",
+        username=p["DB_USER"],
+        password=p["DB_PASSWORD"],
+        host=p["DB_HOST"],
+        port=int(p["DB_PORT"]),
+        database=p["DB_NAME"],
     )
     return create_engine(url, pool_pre_ping=True)
 
