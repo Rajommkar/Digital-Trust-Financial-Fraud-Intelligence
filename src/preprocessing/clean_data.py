@@ -75,12 +75,13 @@ def clean_transactions(tx_df: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]
     df = df[df["TransactionAmt"] > 0].copy()
     df = df.drop_duplicates(subset=["TransactionID"], keep="first")
 
-    # Standardise string columns
+    # Standardise string columns (use nullable string dtype so all-NaN columns never fail .str)
     str_cols = ["ProductCD", "card4", "card6", "P_emaildomain", "R_emaildomain"] + [
         f"M{i}" for i in range(1, 10)
     ]
     for col in str_cols:
-        df[col] = df[col].where(df[col].isna(), df[col].astype(str).str.strip())
+        s = df[col].astype("string").str.strip()
+        df[col] = s
 
     df["P_emaildomain"] = df["P_emaildomain"].str.lower()
     df["R_emaildomain"] = df["R_emaildomain"].str.lower()
@@ -183,8 +184,7 @@ def clean_identity(id_df: pd.DataFrame, valid_transaction_ids: set[int] | pd.Ser
         "id_38": 10,
     }
     for col, max_len in str_limits.items():
-        s = df[col].where(df[col].isna(), df[col].astype(str).str.strip().str.slice(0, max_len))
-        df[col] = s
+        df[col] = df[col].astype("string").str.strip().str.slice(0, max_len)
 
     df["DeviceType"] = df["DeviceType"].str.lower()
 
