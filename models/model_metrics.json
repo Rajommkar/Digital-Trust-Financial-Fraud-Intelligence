@@ -1,0 +1,171 @@
+{
+  "split_sizes": {
+    "train": 414542,
+    "val": 83571,
+    "test": 92427
+  },
+  "fraud_rates": {
+    "train": 0.0352,
+    "val": 0.0341,
+    "test": 0.0348
+  },
+  "models": {
+    "logistic_regression": {
+      "val": {
+        "threshold": 0.7893,
+        "roc_auc": 0.8033,
+        "pr_auc": 0.2441,
+        "precision": 0.2577,
+        "recall": 0.287,
+        "f1": 0.2716,
+        "fpr": 0.0292,
+        "fnr": 0.713,
+        "tn": 78365,
+        "fp": 2356,
+        "fn": 2032,
+        "tp": 818
+      },
+      "test_default_0.5": {
+        "threshold": 0.5,
+        "roc_auc": 0.7757,
+        "pr_auc": 0.1061,
+        "precision": 0.0937,
+        "recall": 0.657,
+        "f1": 0.1639,
+        "fpr": 0.229,
+        "fnr": 0.343,
+        "tn": 68785,
+        "fp": 20429,
+        "fn": 1102,
+        "tp": 2111
+      },
+      "test_tuned": {
+        "threshold": 0.7893,
+        "roc_auc": 0.7757,
+        "pr_auc": 0.1061,
+        "precision": 0.1527,
+        "recall": 0.2546,
+        "f1": 0.1909,
+        "fpr": 0.0509,
+        "fnr": 0.7454,
+        "tn": 84676,
+        "fp": 4538,
+        "fn": 2395,
+        "tp": 818
+      }
+    },
+    "random_forest": {
+      "val": {
+        "threshold": 0.6575,
+        "roc_auc": 0.8835,
+        "pr_auc": 0.4555,
+        "precision": 0.5458,
+        "recall": 0.4095,
+        "f1": 0.4679,
+        "fpr": 0.012,
+        "fnr": 0.5905,
+        "tn": 79750,
+        "fp": 971,
+        "fn": 1683,
+        "tp": 1167
+      },
+      "test_default_0.5": {
+        "threshold": 0.5,
+        "roc_auc": 0.8733,
+        "pr_auc": 0.4448,
+        "precision": 0.2839,
+        "recall": 0.5649,
+        "f1": 0.3779,
+        "fpr": 0.0513,
+        "fnr": 0.4351,
+        "tn": 84636,
+        "fp": 4578,
+        "fn": 1398,
+        "tp": 1815
+      },
+      "test_tuned": {
+        "threshold": 0.6575,
+        "roc_auc": 0.8733,
+        "pr_auc": 0.4448,
+        "precision": 0.5174,
+        "recall": 0.4161,
+        "f1": 0.4613,
+        "fpr": 0.014,
+        "fnr": 0.5839,
+        "tn": 87967,
+        "fp": 1247,
+        "fn": 1876,
+        "tp": 1337
+      }
+    },
+    "lightgbm": {
+      "best_iteration": 972,
+      "val": {
+        "threshold": 0.7464,
+        "roc_auc": 0.9016,
+        "pr_auc": 0.5053,
+        "precision": 0.5766,
+        "recall": 0.4463,
+        "f1": 0.5032,
+        "fpr": 0.0116,
+        "fnr": 0.5537,
+        "tn": 79787,
+        "fp": 934,
+        "fn": 1578,
+        "tp": 1272
+      },
+      "test_default_0.5": {
+        "threshold": 0.5,
+        "roc_auc": 0.8849,
+        "pr_auc": 0.4806,
+        "precision": 0.3148,
+        "recall": 0.5764,
+        "f1": 0.4072,
+        "fpr": 0.0452,
+        "fnr": 0.4236,
+        "tn": 85182,
+        "fp": 4032,
+        "fn": 1361,
+        "tp": 1852
+      },
+      "test_tuned": {
+        "threshold": 0.7464,
+        "roc_auc": 0.8849,
+        "pr_auc": 0.4806,
+        "precision": 0.545,
+        "recall": 0.4469,
+        "f1": 0.4911,
+        "fpr": 0.0134,
+        "fnr": 0.5531,
+        "tn": 88015,
+        "fp": 1199,
+        "fn": 1777,
+        "tp": 1436
+      }
+    }
+  },
+  "top_features": {
+    "card1_freq": 6816,
+    "acct_past_avg_amt": 4582,
+    "transaction_amt": 4317,
+    "acct_past_tx_count": 3300,
+    "secs_since_prev_tx": 3037,
+    "d15": 2965,
+    "amt_to_acct_past_avg": 2948,
+    "dist1": 2792,
+    "d4": 2640,
+    "d2": 2511,
+    "tx_hour": 2480,
+    "d10": 2368,
+    "c13": 2263,
+    "p_email_freq": 2173,
+    "d1": 1707
+  },
+  "isolation_forest_test": {
+    "flagged_anomaly_count": 5199,
+    "flagged_anomaly_pct": 5.62,
+    "fraud_rate_among_anomalies_pct": 6.92,
+    "fraud_rate_among_normal_pct": 3.27,
+    "anom_score_roc_auc_against_fraud": 0.6649
+  }
+}
