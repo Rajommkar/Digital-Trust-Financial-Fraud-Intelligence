@@ -1,0 +1,10 @@
+{
+  "total_nodes": 37389,
+  "account_nodes": 35603,
+  "device_nodes": 1786,
+  "total_edges": 57820,
+  "network_density": 8.272e-05,
+  "num_connected_components": 166,
+  "largest_component_accounts": 35404,
+  "top_suspicious_device_cluster": "hi6210sft Build/MRA58K"
+}
