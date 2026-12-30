@@ -2,6 +2,8 @@
 
 An end-to-end **analytical decision-support platform** for financial transaction monitoring, behavioural fraud risk scoring, entity-relationship investigation, and business intelligence—built on the **IEEE-CIS Fraud Detection** dataset (`590,540` transactions, `3.499%` fraud rate).
 
+> **Live Interactive Investigation App:** [Digital Trust & Fraud Intelligence (Streamlit Cloud)](https://digital-trust-financial-fraud-intelligence-7uyq8kxafhbqvsvmu9n.streamlit.app/)
+
 > **Core Principle:** This platform surfaces **explainable, prioritised risk assessments** to support human fraud investigators—it is not an autonomous blocking engine, and model scores are not proof of fraud.
 
 ---
@@ -105,3 +107,16 @@ The repository includes `data/demo/` (~1.7 MB) and `models/model_metrics.json`, 
 - [Entity Graph Analysis Report](docs/graph_analysis_report.md)
 - [Power BI Setup & DAX Guide](dashboard/powerbi/powerbi_setup_guide.md)
 - [Limitations & Responsible AI](docs/limitations.md)
+
+---
+
+## Dashboard & Visual Highlights
+
+### Power BI Executive & Analytical Dashboards (`dashboard/powerbi/fraud_intelligence_dashboard.pbix`)
+| Page 1: Executive Overview | Page 2: Transaction Intelligence |
+|---|---|
+| ![Power BI Executive Overview](dashboard/powerbi/screenshots/page1_overview.png) | ![Power BI Transaction Intelligence](dashboard/powerbi/screenshots/page2_transaction_intel.png) |
+
+| Page 3: Risk Analysis | Page 4: Model Performance |
+|---|---|
+| ![Power BI Risk Analysis](dashboard/powerbi/screenshots/page3_risk_analysis.png) | ![Power BI Model Performance](dashboard/powerbi/screenshots/page4_model_performance.png) |
