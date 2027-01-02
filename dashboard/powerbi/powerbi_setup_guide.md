@@ -31,6 +31,9 @@ Fraud Transactions = SUM(vw_pbi_daily_kpis[fraud_tx])
 Fraud Rate % =
 DIVIDE([Fraud Transactions], [Total Transactions], 0)
 
+Account Fraud Rate % =
+DIVIDE(SUM(vw_pbi_top_risk_accounts[fraud_tx]), SUM(vw_pbi_top_risk_accounts[total_tx]), 0)
+
 Total Transaction Value = SUM(vw_pbi_daily_kpis[total_amount])
 
 Fraud Exposure Value = SUM(vw_pbi_daily_kpis[fraud_amount])
